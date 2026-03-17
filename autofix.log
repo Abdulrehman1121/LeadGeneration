@@ -1,0 +1,923 @@
+[2026-03-16T03:31:20.271Z] Agent started
+────────────────────────────────────────────────────────
+[2026-03-16T03:31:20.276Z] ENVIRONMENT SETUP
+────────────────────────────────────────────────────────
+[2026-03-16T03:31:20.279Z] ℹ️  Checking dependencies...
+[2026-03-16T03:31:57.128Z] ℹ️  Starting backend...
+[2026-03-16T03:32:02.138Z] ℹ️  Waiting for backend on 4000...
+[2026-03-16T03:32:03.207Z] ✅ Backend ready on 4000
+[2026-03-16T03:32:03.270Z] ℹ️  Starting frontend...
+[2026-03-16T03:32:08.287Z] ℹ️  Waiting for frontend on 3000...
+[2026-03-16T03:32:12.446Z] ✅ Frontend ready on 3000
+[2026-03-16T03:32:12.517Z] ✅ Redis running
+[2026-03-16T03:32:12.520Z] ✅ Environment ready
+────────────────────────────────────────────────────────
+[2026-03-16T03:32:12.531Z] INSPECTING EXISTING LEADS
+────────────────────────────────────────────────────────
+[2026-03-16T03:32:13.310Z] --- DATABASE INSPECTION ---
+┌─────────┐
+│ (index) │
+├─────────┤
+└─────────┘
+--- RECENT JOBS ---
+┌─────────┬────────────────────────────────────────┬───────────┬─────────────┐
+│ (index) │ id                                     │ status    │ leads_found │
+├─────────┼────────────────────────────────────────┼───────────┼─────────────┤
+│ 0       │ '081fefe7-c56b-4e6d-9c64-e197547dc897' │ 'running' │ 0           │
+│ 1       │ 'f35fd1b7-ec84-44f1-b266-2a218e8035e7' │ 'running' │ 0           │
+│ 2       │ '4f8c203c-3605-4fa0-89d2-bce457ed4452' │ 'done'    │ 0           │
+└─────────┴────────────────────────────────────────┴───────────┴─────────────┘
+────────────────────────────────────────────────────────
+[2026-03-16T03:32:13.316Z] 
+🔄 LOOP CYCLE 1 / 20
+────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────
+[2026-03-16T03:32:13.321Z] 
+▶ Unit: Service Intelligence
+[2026-03-16T03:32:13.322Z]   Attempt 1 / 5
+[2026-03-16T03:32:13.324Z] 
+Running suite: Unit: Service Intelligence
+[2026-03-16T03:32:20.113Z] ✅ SUITE PASSED: Unit: Service Intelligence
+────────────────────────────────────────────────────────
+[2026-03-16T03:32:20.115Z] 
+▶ Unit: Email Verifier
+[2026-03-16T03:32:20.118Z]   Attempt 1 / 5
+[2026-03-16T03:32:20.119Z] 
+Running suite: Unit: Email Verifier
+[2026-03-16T03:32:26.112Z] ✅ SUITE PASSED: Unit: Email Verifier
+────────────────────────────────────────────────────────
+[2026-03-16T03:32:26.115Z] 
+▶ Unit: Phone Verifier
+[2026-03-16T03:32:26.118Z]   Attempt 1 / 5
+[2026-03-16T03:32:26.119Z] 
+Running suite: Unit: Phone Verifier
+[2026-03-16T03:32:31.745Z] ✅ SUITE PASSED: Unit: Phone Verifier
+────────────────────────────────────────────────────────
+[2026-03-16T03:32:31.747Z] 
+▶ Unit: Lead Quality Filter
+[2026-03-16T03:32:31.749Z]   Attempt 1 / 5
+[2026-03-16T03:32:31.750Z] 
+Running suite: Unit: Lead Quality Filter
+[2026-03-16T03:32:39.063Z] ✅ SUITE PASSED: Unit: Lead Quality Filter
+────────────────────────────────────────────────────────
+[2026-03-16T03:32:39.068Z] 
+▶ Integration: API
+[2026-03-16T03:32:39.071Z]   Attempt 1 / 5
+[2026-03-16T03:32:39.074Z] 
+Running suite: Integration: API
+[2026-03-16T03:32:48.895Z] ❌ SUITE FAILED: Integration: API
+[2026-03-16T03:32:48.896Z] Output:
+FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (51 ms)
+    × POST /api/jobs creates hot lead job (7 ms)
+    × POST /api/jobs creates cold lead job with niche and location (4 ms)
+    × POST /api/jobs rejects request with no services (4 ms)
+    × POST /api/jobs rejects request with no platforms (4 ms)
+    × POST /api/jobs rejects cold lead with no location (4 ms)
+    √ GET /api/jobs/:id returns job status
+    × GET /api/leads returns leads array (3 ms)
+    × GET /api/jobs/invalid-id returns 404 (22 ms)
+
+  ● LeadForge API — Integration Tests › GET /api/health returns 200
+
+    FetchError: request to http://localhost:4000/api/health failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates hot lead job
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates cold lead job with niche and location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no services
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no platforms
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects cold lead with no location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/n
+[2026-03-16T03:32:48.915Z]   Applying fix for attempt 1...
+[2026-03-16T03:32:48.917Z] 
+🔧 Diagnosing failure in: Integration: API
+[2026-03-16T03:32:48.919Z] No automatic fix found for: Integration: API
+[2026-03-16T03:32:48.920Z] Error sample: FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (51 ms)
+    × POST /api/jobs creates hot lead job (7 ms)
+    × POST /api/jobs creates cold lead job with niche and location (4 ms)
+    × POST /api/jobs rejects request with no services (4 ms)
+   
+[2026-03-16T03:32:48.929Z] ⚠️  No fix available — will retry as-is
+[2026-03-16T03:32:51.930Z]   Attempt 2 / 5
+[2026-03-16T03:32:51.932Z] 
+Running suite: Integration: API
+[2026-03-16T03:32:57.767Z] ❌ SUITE FAILED: Integration: API
+[2026-03-16T03:32:57.768Z] Output:
+FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (61 ms)
+    × POST /api/jobs creates hot lead job (9 ms)
+    × POST /api/jobs creates cold lead job with niche and location (4 ms)
+    × POST /api/jobs rejects request with no services (4 ms)
+    × POST /api/jobs rejects request with no platforms (5 ms)
+    × POST /api/jobs rejects cold lead with no location (5 ms)
+    √ GET /api/jobs/:id returns job status (1 ms)
+    × GET /api/leads returns leads array (4 ms)
+    × GET /api/jobs/invalid-id returns 404 (3 ms)
+
+  ● LeadForge API — Integration Tests › GET /api/health returns 200
+
+    FetchError: request to http://localhost:4000/api/health failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates hot lead job
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates cold lead job with niche and location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no services
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no platforms
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects cold lead with no location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_mod
+[2026-03-16T03:32:57.780Z]   Applying fix for attempt 2...
+[2026-03-16T03:32:57.782Z] 
+🔧 Diagnosing failure in: Integration: API
+[2026-03-16T03:32:57.783Z] No automatic fix found for: Integration: API
+[2026-03-16T03:32:57.784Z] Error sample: FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (61 ms)
+    × POST /api/jobs creates hot lead job (9 ms)
+    × POST /api/jobs creates cold lead job with niche and location (4 ms)
+    × POST /api/jobs rejects request with no services (4 ms)
+   
+[2026-03-16T03:32:57.788Z] ⚠️  No fix available — will retry as-is
+[2026-03-16T03:33:00.790Z]   Attempt 3 / 5
+[2026-03-16T03:33:00.791Z] 
+Running suite: Integration: API
+[2026-03-16T03:33:06.663Z] ❌ SUITE FAILED: Integration: API
+[2026-03-16T03:33:06.666Z] Output:
+FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (62 ms)
+    × POST /api/jobs creates hot lead job (12 ms)
+    × POST /api/jobs creates cold lead job with niche and location (6 ms)
+    × POST /api/jobs rejects request with no services (7 ms)
+    × POST /api/jobs rejects request with no platforms (7 ms)
+    × POST /api/jobs rejects cold lead with no location (8 ms)
+    √ GET /api/jobs/:id returns job status (1 ms)
+    × GET /api/leads returns leads array (7 ms)
+    × GET /api/jobs/invalid-id returns 404 (6 ms)
+
+  ● LeadForge API — Integration Tests › GET /api/health returns 200
+
+    FetchError: request to http://localhost:4000/api/health failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates hot lead job
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates cold lead job with niche and location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no services
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no platforms
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects cold lead with no location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_mo
+[2026-03-16T03:33:06.688Z]   Applying fix for attempt 3...
+[2026-03-16T03:33:06.692Z] 
+🔧 Diagnosing failure in: Integration: API
+[2026-03-16T03:33:06.694Z] No automatic fix found for: Integration: API
+[2026-03-16T03:33:06.696Z] Error sample: FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (62 ms)
+    × POST /api/jobs creates hot lead job (12 ms)
+    × POST /api/jobs creates cold lead job with niche and location (6 ms)
+    × POST /api/jobs rejects request with no services (7 ms)
+  
+[2026-03-16T03:33:06.703Z] ⚠️  No fix available — will retry as-is
+[2026-03-16T03:33:09.712Z]   Attempt 4 / 5
+[2026-03-16T03:33:09.713Z] 
+Running suite: Integration: API
+[2026-03-16T03:33:15.178Z] ❌ SUITE FAILED: Integration: API
+[2026-03-16T03:33:15.179Z] Output:
+FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (57 ms)
+    × POST /api/jobs creates hot lead job (9 ms)
+    × POST /api/jobs creates cold lead job with niche and location (7 ms)
+    × POST /api/jobs rejects request with no services (9 ms)
+    × POST /api/jobs rejects request with no platforms (5 ms)
+    × POST /api/jobs rejects cold lead with no location (4 ms)
+    √ GET /api/jobs/:id returns job status
+    × GET /api/leads returns leads array (4 ms)
+    × GET /api/jobs/invalid-id returns 404 (6 ms)
+
+  ● LeadForge API — Integration Tests › GET /api/health returns 200
+
+    FetchError: request to http://localhost:4000/api/health failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates hot lead job
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates cold lead job with niche and location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no services
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no platforms
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects cold lead with no location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/no
+[2026-03-16T03:33:15.193Z]   Applying fix for attempt 4...
+[2026-03-16T03:33:15.195Z] 
+🔧 Diagnosing failure in: Integration: API
+[2026-03-16T03:33:15.197Z] No automatic fix found for: Integration: API
+[2026-03-16T03:33:15.198Z] Error sample: FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (57 ms)
+    × POST /api/jobs creates hot lead job (9 ms)
+    × POST /api/jobs creates cold lead job with niche and location (7 ms)
+    × POST /api/jobs rejects request with no services (9 ms)
+   
+[2026-03-16T03:33:15.201Z] ⚠️  No fix available — will retry as-is
+[2026-03-16T03:33:18.204Z]   Attempt 5 / 5
+[2026-03-16T03:33:18.205Z] 
+Running suite: Integration: API
+[2026-03-16T03:33:23.769Z] ❌ SUITE FAILED: Integration: API
+[2026-03-16T03:33:23.770Z] Output:
+FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (53 ms)
+    × POST /api/jobs creates hot lead job (11 ms)
+    × POST /api/jobs creates cold lead job with niche and location (6 ms)
+    × POST /api/jobs rejects request with no services (6 ms)
+    × POST /api/jobs rejects request with no platforms (5 ms)
+    × POST /api/jobs rejects cold lead with no location (5 ms)
+    √ GET /api/jobs/:id returns job status (1 ms)
+    × GET /api/leads returns leads array (4 ms)
+    × GET /api/jobs/invalid-id returns 404 (4 ms)
+
+  ● LeadForge API — Integration Tests › GET /api/health returns 200
+
+    FetchError: request to http://localhost:4000/api/health failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates hot lead job
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs creates cold lead job with niche and location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no services
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects request with no platforms
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_modules/node-fetch/lib/index.js:1501:11)
+
+  ● LeadForge API — Integration Tests › POST /api/jobs rejects cold lead with no location
+
+    FetchError: request to http://localhost:4000/api/jobs failed, reason:
+
+      at ClientRequest.<anonymous> (node_mo
+[2026-03-16T03:33:23.786Z]   Applying fix for attempt 5...
+[2026-03-16T03:33:23.789Z] 
+🔧 Diagnosing failure in: Integration: API
+[2026-03-16T03:33:23.791Z] No automatic fix found for: Integration: API
+[2026-03-16T03:33:23.792Z] Error sample: FAIL tests/integration/api.test.js
+  LeadForge API — Integration Tests
+    × GET /api/health returns 200 (53 ms)
+    × POST /api/jobs creates hot lead job (11 ms)
+    × POST /api/jobs creates cold lead job with niche and location (6 ms)
+    × POST /api/jobs rejects request with no services (6 ms)
+  
+[2026-03-16T03:33:23.794Z] ⚠️  No fix available — will retry as-is
+[2026-03-16T03:33:26.812Z] ❌ Suite BLOCKED after 5 attempts: Integration: API
+────────────────────────────────────────────────────────
+[2026-03-16T03:33:26.815Z] 
+▶ Integration: Database
+[2026-03-16T03:33:26.817Z]   Attempt 1 / 5
+[2026-03-16T03:33:26.818Z] 
+Running suite: Integration: Database
+[2026-03-16T03:33:36.790Z] ✅ SUITE PASSED: Integration: Database
+────────────────────────────────────────────────────────
+[2026-03-16T03:33:36.795Z] 
+▶ E2E: Hot Lead Campaign
+[2026-03-16T03:33:36.801Z]   Attempt 1 / 5
+[2026-03-16T03:33:36.807Z] 
+Running suite: E2E: Hot Lead Campaign
+[2026-03-16T03:35:27.734Z] ❌ SUITE FAILED: E2E: Hot Lead Campaign
+[2026-03-16T03:35:27.735Z] Output:
+Running 8 tests using 1 worker
+
+✅ Dashboard loaded: LeadForge | AI B2B Lead Gen
+  ✓  1 tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard (4.7s)
+  ✘  2 tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign (4.9s)
+  ✘  3 tests\live\hot-leads.spec.js:38:3 › HOT LEAD LIVE GENERATION › STEP 3 — Select Hot Lead type (4.1s)
+  ✘  4 tests\live\hot-leads.spec.js:46:3 › HOT LEAD LIVE GENERATION › STEP 4 — Select services and platforms (4.4s)
+  ✘  5 tests\live\hot-leads.spec.js:71:3 › HOT LEAD LIVE GENERATION › STEP 5 — Launch campaign (5.3s)
+⏳ Monitoring job 081fefe7-c56b-4e6d-9c64-e197547dc897...
+   [15s] Status: running
+  ✘  6 tests\live\hot-leads.spec.js:102:3 › HOT LEAD LIVE GENERATION › STEP 6 — Wait for campaign to complete (30.0s)
+✅ Total leads found: 0
+  ✘  7 tests\live\hot-leads.spec.js:128:3 › HOT LEAD LIVE GENERATION › STEP 7 — Verify 10 leads (33ms)
+  ✓  8 tests\live\hot-leads.spec.js:135:3 › HOT LEAD LIVE GENERATION › STEP 8 — Spot check (21ms)
+
+
+  1) tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign ─────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      30 |
+      31 |   test("STEP 2 — Open New Campaign", async ({ page }) => {
+    > 32 |     await page.goto("http://localhost:3000", { waitUntil: "domcontentloaded" })
+         |                ^
+      33 |     await page.locator("button:has-text('New Campaign')").first().click()
+      34 |     await page.waitForTimeout(1000)
+      35 |     console.log("✅ Campaign creation form opened")
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\hot-leads.spec.js:32:16
+
+  2) tests\live\hot-leads.spec.js:38:3 › HOT LEAD LIVE GENERATION › STEP 3 — Select Hot Lead type ──
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log
+[2026-03-16T03:35:27.743Z]   Applying fix for attempt 1...
+[2026-03-16T03:35:27.744Z] 
+🔧 Diagnosing failure in: E2E: Hot Lead Campaign
+[2026-03-16T03:35:27.746Z] Campaign timeout — checking worker status
+[2026-03-16T03:35:27.749Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:35:29.750Z]   Attempt 2 / 5
+[2026-03-16T03:35:29.752Z] 
+Running suite: E2E: Hot Lead Campaign
+[2026-03-16T03:37:23.935Z] ❌ SUITE FAILED: E2E: Hot Lead Campaign
+[2026-03-16T03:37:23.936Z] Output:
+Running 8 tests using 1 worker
+
+  ✘  1 tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard (4.1s)
+  ✘  2 tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign (4.1s)
+  ✘  3 tests\live\hot-leads.spec.js:38:3 › HOT LEAD LIVE GENERATION › STEP 3 — Select Hot Lead type (3.8s)
+  ✘  4 tests\live\hot-leads.spec.js:46:3 › HOT LEAD LIVE GENERATION › STEP 4 — Select services and platforms (3.9s)
+  ✘  5 tests\live\hot-leads.spec.js:71:3 › HOT LEAD LIVE GENERATION › STEP 5 — Launch campaign (3.9s)
+⏳ Monitoring job 081fefe7-c56b-4e6d-9c64-e197547dc897...
+   [15s] Status: running
+  ✘  6 tests\live\hot-leads.spec.js:102:3 › HOT LEAD LIVE GENERATION › STEP 6 — Wait for campaign to complete (30.0s)
+✅ Total leads found: 0
+  ✘  7 tests\live\hot-leads.spec.js:128:3 › HOT LEAD LIVE GENERATION › STEP 7 — Verify 10 leads (51ms)
+  ✓  8 tests\live\hot-leads.spec.js:135:3 › HOT LEAD LIVE GENERATION › STEP 8 — Spot check (19ms)
+
+
+  1) tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Load LeadForge dashboard", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", {
+         |                ^
+      21 |       waitUntil: "domcontentloaded",
+      22 |       timeout: 30000
+      23 |     })
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\hot-leads.spec.js:20:16
+
+  2) tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign ─────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      30 |
+      31 |   test("STEP 2 — Open New Campaign", async ({ page }
+[2026-03-16T03:37:23.944Z]   Applying fix for attempt 2...
+[2026-03-16T03:37:23.945Z] 
+🔧 Diagnosing failure in: E2E: Hot Lead Campaign
+[2026-03-16T03:37:23.946Z] Campaign timeout — checking worker status
+[2026-03-16T03:37:23.949Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:37:25.959Z]   Attempt 3 / 5
+[2026-03-16T03:37:25.961Z] 
+Running suite: E2E: Hot Lead Campaign
+[2026-03-16T03:39:21.436Z] ❌ SUITE FAILED: E2E: Hot Lead Campaign
+[2026-03-16T03:39:21.438Z] Output:
+Running 8 tests using 1 worker
+
+  ✘  1 tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard (3.9s)
+  ✘  2 tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign (3.8s)
+  ✘  3 tests\live\hot-leads.spec.js:38:3 › HOT LEAD LIVE GENERATION › STEP 3 — Select Hot Lead type (3.9s)
+  ✘  4 tests\live\hot-leads.spec.js:46:3 › HOT LEAD LIVE GENERATION › STEP 4 — Select services and platforms (5.4s)
+  ✘  5 tests\live\hot-leads.spec.js:71:3 › HOT LEAD LIVE GENERATION › STEP 5 — Launch campaign (4.2s)
+⏳ Monitoring job 081fefe7-c56b-4e6d-9c64-e197547dc897...
+   [15s] Status: running
+  ✘  6 tests\live\hot-leads.spec.js:102:3 › HOT LEAD LIVE GENERATION › STEP 6 — Wait for campaign to complete (30.0s)
+✅ Total leads found: 0
+  ✘  7 tests\live\hot-leads.spec.js:128:3 › HOT LEAD LIVE GENERATION › STEP 7 — Verify 10 leads (40ms)
+  ✓  8 tests\live\hot-leads.spec.js:135:3 › HOT LEAD LIVE GENERATION › STEP 8 — Spot check (18ms)
+
+
+  1) tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Load LeadForge dashboard", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", {
+         |                ^
+      21 |       waitUntil: "domcontentloaded",
+      22 |       timeout: 30000
+      23 |     })
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\hot-leads.spec.js:20:16
+
+  2) tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign ─────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      30 |
+      31 |   test("STEP 2 — Open New Campaign", async ({ page }
+[2026-03-16T03:39:21.458Z]   Applying fix for attempt 3...
+[2026-03-16T03:39:21.461Z] 
+🔧 Diagnosing failure in: E2E: Hot Lead Campaign
+[2026-03-16T03:39:21.463Z] Campaign timeout — checking worker status
+[2026-03-16T03:39:21.467Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:39:23.470Z]   Attempt 4 / 5
+[2026-03-16T03:39:23.471Z] 
+Running suite: E2E: Hot Lead Campaign
+[2026-03-16T03:41:11.855Z] ❌ SUITE FAILED: E2E: Hot Lead Campaign
+[2026-03-16T03:41:11.856Z] Output:
+Running 8 tests using 1 worker
+
+  ✘  1 tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard (3.8s)
+  ✘  2 tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign (4.0s)
+  ✘  3 tests\live\hot-leads.spec.js:38:3 › HOT LEAD LIVE GENERATION › STEP 3 — Select Hot Lead type (3.9s)
+  ✘  4 tests\live\hot-leads.spec.js:46:3 › HOT LEAD LIVE GENERATION › STEP 4 — Select services and platforms (4.1s)
+  ✘  5 tests\live\hot-leads.spec.js:71:3 › HOT LEAD LIVE GENERATION › STEP 5 — Launch campaign (3.9s)
+⏳ Monitoring job 081fefe7-c56b-4e6d-9c64-e197547dc897...
+   [15s] Status: running
+  ✘  6 tests\live\hot-leads.spec.js:102:3 › HOT LEAD LIVE GENERATION › STEP 6 — Wait for campaign to complete (30.0s)
+✅ Total leads found: 0
+  ✘  7 tests\live\hot-leads.spec.js:128:3 › HOT LEAD LIVE GENERATION › STEP 7 — Verify 10 leads (47ms)
+  ✓  8 tests\live\hot-leads.spec.js:135:3 › HOT LEAD LIVE GENERATION › STEP 8 — Spot check (26ms)
+
+
+  1) tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Load LeadForge dashboard", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", {
+         |                ^
+      21 |       waitUntil: "domcontentloaded",
+      22 |       timeout: 30000
+      23 |     })
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\hot-leads.spec.js:20:16
+
+  2) tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign ─────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      30 |
+      31 |   test("STEP 2 — Open New Campaign", async ({ page }
+[2026-03-16T03:41:11.865Z]   Applying fix for attempt 4...
+[2026-03-16T03:41:11.866Z] 
+🔧 Diagnosing failure in: E2E: Hot Lead Campaign
+[2026-03-16T03:41:11.869Z] Campaign timeout — checking worker status
+[2026-03-16T03:41:11.871Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:41:13.880Z]   Attempt 5 / 5
+[2026-03-16T03:41:13.884Z] 
+Running suite: E2E: Hot Lead Campaign
+[2026-03-16T03:43:00.986Z] ❌ SUITE FAILED: E2E: Hot Lead Campaign
+[2026-03-16T03:43:00.988Z] Output:
+Running 8 tests using 1 worker
+
+  ✘  1 tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard (4.1s)
+  ✘  2 tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign (4.4s)
+  ✘  3 tests\live\hot-leads.spec.js:38:3 › HOT LEAD LIVE GENERATION › STEP 3 — Select Hot Lead type (3.9s)
+  ✘  4 tests\live\hot-leads.spec.js:46:3 › HOT LEAD LIVE GENERATION › STEP 4 — Select services and platforms (4.0s)
+  ✘  5 tests\live\hot-leads.spec.js:71:3 › HOT LEAD LIVE GENERATION › STEP 5 — Launch campaign (3.8s)
+⏳ Monitoring job 081fefe7-c56b-4e6d-9c64-e197547dc897...
+   [15s] Status: running
+  ✘  6 tests\live\hot-leads.spec.js:102:3 › HOT LEAD LIVE GENERATION › STEP 6 — Wait for campaign to complete (30.0s)
+✅ Total leads found: 0
+  ✘  7 tests\live\hot-leads.spec.js:128:3 › HOT LEAD LIVE GENERATION › STEP 7 — Verify 10 leads (44ms)
+  ✓  8 tests\live\hot-leads.spec.js:135:3 › HOT LEAD LIVE GENERATION › STEP 8 — Spot check (18ms)
+
+
+  1) tests\live\hot-leads.spec.js:19:3 › HOT LEAD LIVE GENERATION › STEP 1 — Load LeadForge dashboard 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Load LeadForge dashboard", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", {
+         |                ^
+      21 |       waitUntil: "domcontentloaded",
+      22 |       timeout: 30000
+      23 |     })
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\hot-leads.spec.js:20:16
+
+  2) tests\live\hot-leads.spec.js:31:3 › HOT LEAD LIVE GENERATION › STEP 2 — Open New Campaign ─────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      30 |
+      31 |   test("STEP 2 — Open New Campaign", async ({ page }
+[2026-03-16T03:43:01.000Z]   Applying fix for attempt 5...
+[2026-03-16T03:43:01.002Z] 
+🔧 Diagnosing failure in: E2E: Hot Lead Campaign
+[2026-03-16T03:43:01.004Z] Campaign timeout — checking worker status
+[2026-03-16T03:43:01.006Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:43:03.018Z] ❌ Suite BLOCKED after 5 attempts: E2E: Hot Lead Campaign
+────────────────────────────────────────────────────────
+[2026-03-16T03:43:03.023Z] 
+▶ E2E: Cold Lead Campaign
+[2026-03-16T03:43:03.026Z]   Attempt 1 / 5
+[2026-03-16T03:43:03.027Z] 
+Running suite: E2E: Cold Lead Campaign
+[2026-03-16T03:43:49.176Z] ❌ SUITE FAILED: E2E: Cold Lead Campaign
+[2026-03-16T03:43:49.177Z] Output:
+Running 4 tests using 1 worker
+
+  ✘  1 tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign (3.8s)
+   [15s] Status: done
+  ✓  2 tests\live\cold-leads.spec.js:60:3 › COLD LEAD LIVE GENERATION › STEP 2 — Wait for campaign to complete (15.1s)
+✅ Total cold leads found: 0
+  ✘  3 tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads (18ms)
+  ✓  4 tests\live\cold-leads.spec.js:92:3 › COLD LEAD LIVE GENERATION › STEP 4 — Spot check (27ms)
+
+
+  1) tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Launch cold campaign", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", { waitUntil: "domcontentloaded" })
+         |                ^
+      21 |     await page.locator("button:has-text('New Campaign')").first().click()
+      22 |     await page.waitForTimeout(1000)
+      23 |     
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:20:16
+
+  2) tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads ─────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m10[39m
+    Received:    [31m0[39m
+
+      87 |     const count = parseInt(res.rows[0].count)
+      88 |     console.log(`✅ Total cold leads found: ${count}`)
+    > 89 |     expect(count).toBeGreaterThanOrEqual(10)
+         |                   ^
+      90 |   })
+      91 |
+      92 |   test("STEP 4 — Spot check", async () => {
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:89:19
+
+  2 failed
+    tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold camp
+[2026-03-16T03:43:49.188Z]   Applying fix for attempt 1...
+[2026-03-16T03:43:49.189Z] 
+🔧 Diagnosing failure in: E2E: Cold Lead Campaign
+[2026-03-16T03:43:49.190Z] Campaign timeout — checking worker status
+[2026-03-16T03:43:49.192Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:43:51.207Z]   Attempt 2 / 5
+[2026-03-16T03:43:51.208Z] 
+Running suite: E2E: Cold Lead Campaign
+[2026-03-16T03:44:41.489Z] ❌ SUITE FAILED: E2E: Cold Lead Campaign
+[2026-03-16T03:44:41.490Z] Output:
+Running 4 tests using 1 worker
+
+  ✘  1 tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign (7.8s)
+   [15s] Status: done
+  ✓  2 tests\live\cold-leads.spec.js:60:3 › COLD LEAD LIVE GENERATION › STEP 2 — Wait for campaign to complete (15.1s)
+✅ Total cold leads found: 0
+  ✘  3 tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads (23ms)
+  ✓  4 tests\live\cold-leads.spec.js:92:3 › COLD LEAD LIVE GENERATION › STEP 4 — Spot check (22ms)
+
+
+  1) tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Launch cold campaign", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", { waitUntil: "domcontentloaded" })
+         |                ^
+      21 |     await page.locator("button:has-text('New Campaign')").first().click()
+      22 |     await page.waitForTimeout(1000)
+      23 |     
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:20:16
+
+  2) tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads ─────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m10[39m
+    Received:    [31m0[39m
+
+      87 |     const count = parseInt(res.rows[0].count)
+      88 |     console.log(`✅ Total cold leads found: ${count}`)
+    > 89 |     expect(count).toBeGreaterThanOrEqual(10)
+         |                   ^
+      90 |   })
+      91 |
+      92 |   test("STEP 4 — Spot check", async () => {
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:89:19
+
+  2 failed
+    tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold camp
+[2026-03-16T03:44:41.501Z]   Applying fix for attempt 2...
+[2026-03-16T03:44:41.502Z] 
+🔧 Diagnosing failure in: E2E: Cold Lead Campaign
+[2026-03-16T03:44:41.505Z] Campaign timeout — checking worker status
+[2026-03-16T03:44:41.507Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:44:43.510Z]   Attempt 3 / 5
+[2026-03-16T03:44:43.535Z] 
+Running suite: E2E: Cold Lead Campaign
+[2026-03-16T03:45:30.561Z] ❌ SUITE FAILED: E2E: Cold Lead Campaign
+[2026-03-16T03:45:30.562Z] Output:
+Running 4 tests using 1 worker
+
+  ✘  1 tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign (3.8s)
+   [15s] Status: done
+  ✓  2 tests\live\cold-leads.spec.js:60:3 › COLD LEAD LIVE GENERATION › STEP 2 — Wait for campaign to complete (15.0s)
+✅ Total cold leads found: 0
+  ✘  3 tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads (17ms)
+  ✓  4 tests\live\cold-leads.spec.js:92:3 › COLD LEAD LIVE GENERATION › STEP 4 — Spot check (44ms)
+
+
+  1) tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Launch cold campaign", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", { waitUntil: "domcontentloaded" })
+         |                ^
+      21 |     await page.locator("button:has-text('New Campaign')").first().click()
+      22 |     await page.waitForTimeout(1000)
+      23 |     
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:20:16
+
+  2) tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads ─────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m10[39m
+    Received:    [31m0[39m
+
+      87 |     const count = parseInt(res.rows[0].count)
+      88 |     console.log(`✅ Total cold leads found: ${count}`)
+    > 89 |     expect(count).toBeGreaterThanOrEqual(10)
+         |                   ^
+      90 |   })
+      91 |
+      92 |   test("STEP 4 — Spot check", async () => {
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:89:19
+
+  2 failed
+    tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold camp
+[2026-03-16T03:45:30.575Z]   Applying fix for attempt 3...
+[2026-03-16T03:45:30.576Z] 
+🔧 Diagnosing failure in: E2E: Cold Lead Campaign
+[2026-03-16T03:45:30.578Z] Campaign timeout — checking worker status
+[2026-03-16T03:45:30.580Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:45:32.585Z]   Attempt 4 / 5
+[2026-03-16T03:45:32.587Z] 
+Running suite: E2E: Cold Lead Campaign
+[2026-03-16T03:46:17.905Z] ❌ SUITE FAILED: E2E: Cold Lead Campaign
+[2026-03-16T03:46:17.906Z] Output:
+Running 4 tests using 1 worker
+
+  ✘  1 tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign (4.4s)
+   [15s] Status: done
+  ✓  2 tests\live\cold-leads.spec.js:60:3 › COLD LEAD LIVE GENERATION › STEP 2 — Wait for campaign to complete (15.1s)
+✅ Total cold leads found: 0
+  ✘  3 tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads (28ms)
+  ✓  4 tests\live\cold-leads.spec.js:92:3 › COLD LEAD LIVE GENERATION › STEP 4 — Spot check (27ms)
+
+
+  1) tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Launch cold campaign", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", { waitUntil: "domcontentloaded" })
+         |                ^
+      21 |     await page.locator("button:has-text('New Campaign')").first().click()
+      22 |     await page.waitForTimeout(1000)
+      23 |     
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:20:16
+
+  2) tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads ─────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m10[39m
+    Received:    [31m0[39m
+
+      87 |     const count = parseInt(res.rows[0].count)
+      88 |     console.log(`✅ Total cold leads found: ${count}`)
+    > 89 |     expect(count).toBeGreaterThanOrEqual(10)
+         |                   ^
+      90 |   })
+      91 |
+      92 |   test("STEP 4 — Spot check", async () => {
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:89:19
+
+  2 failed
+    tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold camp
+[2026-03-16T03:46:17.919Z]   Applying fix for attempt 4...
+[2026-03-16T03:46:17.920Z] 
+🔧 Diagnosing failure in: E2E: Cold Lead Campaign
+[2026-03-16T03:46:17.923Z] Campaign timeout — checking worker status
+[2026-03-16T03:46:17.924Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:46:19.926Z]   Attempt 5 / 5
+[2026-03-16T03:46:19.928Z] 
+Running suite: E2E: Cold Lead Campaign
+[2026-03-16T03:47:04.472Z] ❌ SUITE FAILED: E2E: Cold Lead Campaign
+[2026-03-16T03:47:04.473Z] Output:
+Running 4 tests using 1 worker
+
+  ✘  1 tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign (3.8s)
+   [15s] Status: done
+  ✓  2 tests\live\cold-leads.spec.js:60:3 › COLD LEAD LIVE GENERATION › STEP 2 — Wait for campaign to complete (15.0s)
+✅ Total cold leads found: 0
+  ✘  3 tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads (18ms)
+  ✓  4 tests\live\cold-leads.spec.js:92:3 › COLD LEAD LIVE GENERATION › STEP 4 — Spot check (18ms)
+
+
+  1) tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold campaign 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/
+    Call log:
+    [2m  - navigating to "http://localhost:3000/", waiting until "domcontentloaded"[22m
+
+
+      18 |
+      19 |   test("STEP 1 — Launch cold campaign", async ({ page }) => {
+    > 20 |     await page.goto("http://localhost:3000", { waitUntil: "domcontentloaded" })
+         |                ^
+      21 |     await page.locator("button:has-text('New Campaign')").first().click()
+      22 |     await page.waitForTimeout(1000)
+      23 |     
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:20:16
+
+  2) tests\live\cold-leads.spec.js:85:3 › COLD LEAD LIVE GENERATION › STEP 3 — Verify 10 leads ─────
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m10[39m
+    Received:    [31m0[39m
+
+      87 |     const count = parseInt(res.rows[0].count)
+      88 |     console.log(`✅ Total cold leads found: ${count}`)
+    > 89 |     expect(count).toBeGreaterThanOrEqual(10)
+         |                   ^
+      90 |   })
+      91 |
+      92 |   test("STEP 4 — Spot check", async () => {
+        at C:\Users\lenovo\OneDrive\Desktop\files\tests\live\cold-leads.spec.js:89:19
+
+  2 failed
+    tests\live\cold-leads.spec.js:19:3 › COLD LEAD LIVE GENERATION › STEP 1 — Launch cold camp
+[2026-03-16T03:47:04.486Z]   Applying fix for attempt 5...
+[2026-03-16T03:47:04.487Z] 
+🔧 Diagnosing failure in: E2E: Cold Lead Campaign
+[2026-03-16T03:47:04.489Z] Campaign timeout — checking worker status
+[2026-03-16T03:47:04.490Z] ✅ Fix applied: Campaign timeout — Redis or worker may be down
+[2026-03-16T03:47:06.499Z] ❌ Suite BLOCKED after 5 attempts: E2E: Cold Lead Campaign
+[2026-03-16T03:47:06.501Z] ❌ All remaining failures are BLOCKED (5x attempts)
+[2026-03-16T03:47:06.502Z] ❌ Cannot auto-fix — manual intervention needed
+────────────────────────────────────────────────────────
+[2026-03-16T03:47:06.506Z] Writing final report...
+[2026-03-16T03:47:06.509Z] Wrote: C:\Users\lenovo\OneDrive\Desktop\files\QA-AUTOFIX-REPORT.md
+[2026-03-16T03:47:06.512Z] Report saved: C:\Users\lenovo\OneDrive\Desktop\files\QA-AUTOFIX-REPORT.md
+[2026-03-16T03:47:06.514Z] Full log saved: C:\Users\lenovo\OneDrive\Desktop\files\autofix.log
