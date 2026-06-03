@@ -1,0 +1,46 @@
+# backend/scratch/test_bing_general.py
+import asyncio
+from playwright.async_api import async_playwright
+import urllib.parse
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        context = await browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        )
+        page = await context.new_page()
+        
+        query = 'looking for web developer'
+        url = f"https://www.bing.com/search?q={urllib.parse.quote(query)}"
+        print(f"Opening url: {url}")
+        
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=15000)
+            title = await page.title()
+            print(f"Page Title: {title}")
+            
+            results = await page.evaluate("""() => {
+                const divs = document.querySelectorAll('li.b_algo');
+                const list = [];
+                divs.forEach(d => {
+                    const a = d.querySelector('h2 a');
+                    if (a) {
+                        list.push({
+                            title: a.innerText,
+                            url: a.href
+                        });
+                    }
+                });
+                return list;
+            }""")
+            print(f"Results Count: {len(results)}")
+            for i, r in enumerate(results[:3], 1):
+                print(f"{i}. TITLE: {r['title']}\n   URL: {r['url']}\n")
+        except Exception as e:
+            print(f"Failed: {e}")
+            
+        await browser.close()
+
+if __name__ == "__main__":
+    asyncio.run(main())

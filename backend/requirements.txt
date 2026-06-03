@@ -1,0 +1,11 @@
+fastapi>=0.110.0
+uvicorn>=0.28.0
+pydantic>=2.6.0
+pymysql>=1.1.0
+cryptography>=42.0.0
+playwright>=1.42.0
+phonenumbers>=8.13.30
+openpyxl>=3.1.2
+dnspython>=2.6.1
+python-dotenv>=1.0.1
+redis>=5.0.3
